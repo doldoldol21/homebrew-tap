@@ -1,6 +1,6 @@
 cask "dot-buddy" do
-  version "0.3.56"
-  sha256 "4826647563057bffd393b8137bd7fe77ee913258be664d2511041fc90b503700"
+  version "0.3.57"
+  sha256 "fb30a9d90ea449bb7cb4c3814ba21c96f63b2243741a7c0c97e93250d9b3c35c"
 
   url "https://github.com/doldoldol21/dot-buddy/releases/download/v#{version}/Dot-Buddy-#{version}.zip"
   name "Dot Buddy"
