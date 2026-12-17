@@ -17,17 +17,18 @@ curl -fsSL https://raw.githubusercontent.com/dot-buddy/pipden/main/install.sh | 
 Homebrew can take over an app installed that way:
 
 ```sh
+brew install --cask --adopt --appdir=~/Applications doldoldol21/tap/dot-buddy
 brew install --cask --adopt --appdir=~/Applications doldoldol21/tap/pipden
 ```
 
 ## First launch
 
-The apps are not notarized (Dot Buddy is ad-hoc signed, pipden is signed with its own certificate). Homebrew keeps the macOS quarantine flag on, so Gatekeeper blocks the first launch.
-Open the app once, then go to System Settings > Privacy & Security and click "Open Anyway".
+The apps are signed with their own certificates but not notarized. Homebrew keeps the macOS quarantine flag on, so Gatekeeper blocks the first launch.
+Open the app once, then go to System Settings > Privacy & Security and click "Open Anyway". Upgrades keep that approval. (Dot Buddy 0.3.59 and earlier were signed differently, so the upgrade to 0.3.60 asks once more.)
 
 ## Updates
 
-Both apps update themselves (daily check, Ed25519 signature verified). `brew upgrade` works too.
+Both apps can update themselves (Ed25519 signature verified). `brew upgrade` works too.
 
 ## Remove
 

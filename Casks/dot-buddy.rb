@@ -23,8 +23,7 @@ cask "dot-buddy" do
   ]
 
   caveats <<~EOS
-    Dot Buddy is ad-hoc signed and not notarized, so macOS Gatekeeper blocks the
-    first launch. Open it once with: right-click the app > Open, or approve it in
-    System Settings > Privacy & Security > "Open Anyway".
+    Dot Buddy is signed but not notarized, so macOS blocks the first launch.
+    Open it once, then choose "Open Anyway" in System Settings > Privacy & Security.
   EOS
 end
