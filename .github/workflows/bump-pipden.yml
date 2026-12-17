@@ -1,0 +1,33 @@
+name: Bump pipden
+
+# Puts the latest pipden release into Casks/pipden.rb. The app updates itself, so a few hours' delay does not matter.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-pipden
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2016  # $v belongs to jq
+          read -r version digest < <(gh api repos/dot-buddy/pipden/releases/latest --jq '.tag_name[1:] as $v | [$v, (.assets[] | select(.name == "pipden-\($v).zip") | .digest)] | join(" ")')
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          sed -i -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"${digest#sha256:}\"/" Casks/pipden.rb
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "pipden $version"
+          git pull --rebase -q
+          git push
