@@ -2,10 +2,10 @@ cask "dot-buddy" do
   version "0.3.58"
   sha256 "d51bfc562e4a1186c2fdf73276b7e0e433044000687217c45e21e51d7ed9df65"
 
-  url "https://github.com/doldoldol21/dot-buddy/releases/download/v#{version}/Dot-Buddy-#{version}.zip"
+  url "https://github.com/dot-buddy/dot-buddy/releases/download/v#{version}/Dot-Buddy-#{version}.zip"
   name "Dot Buddy"
   desc "Pixel desktop pet"
-  homepage "https://github.com/doldoldol21/dot-buddy"
+  homepage "https://github.com/dot-buddy/dot-buddy"
 
   livecheck do
     url :url

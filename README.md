@@ -1,6 +1,6 @@
 # doldoldol21/homebrew-tap
 
-Homebrew tap for [Dot Buddy](https://github.com/doldoldol21/dot-buddy), a pixel desktop pet for macOS 13+.
+Homebrew tap for [Dot Buddy](https://github.com/dot-buddy/dot-buddy), a pixel desktop pet for macOS 13+.
 
 ```sh
 brew install --cask doldoldol21/tap/dot-buddy
@@ -9,7 +9,7 @@ brew install --cask doldoldol21/tap/dot-buddy
 Prefer no Gatekeeper prompt at all? The project's one-line installer downloads the same signed release with curl, which macOS doesn't quarantine:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/doldoldol21/dot-buddy/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dot-buddy/dot-buddy/main/install.sh | bash
 ```
 
 ## First launch
