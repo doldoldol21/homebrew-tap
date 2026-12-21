@@ -4,7 +4,7 @@ cask "pipden" do
 
   url "https://github.com/dot-buddy/pipden/releases/download/v#{version}/pipden-#{version}.zip"
   name "pipden"
-  desc "Terminal that keeps your tabs and shows which Claude Code session needs you"
+  desc "Terminal that brings your tabs back and shows which one needs you"
   homepage "https://github.com/dot-buddy/pipden"
 
   livecheck do
