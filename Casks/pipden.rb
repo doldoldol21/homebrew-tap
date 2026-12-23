@@ -1,6 +1,6 @@
 cask "pipden" do
-  version "0.1.6"
-  sha256 "b64b6366c211d27a0055f49a18dab8792a146d607e1daafe8554e27e3d4fbc69"
+  version "0.1.8"
+  sha256 "197693d314fc4a1d80329ff9ff15b9047dea24fcaa0b132a8cfca6ad9ed291aa"
 
   url "https://github.com/dot-buddy/pipden/releases/download/v#{version}/pipden-#{version}.zip"
   name "pipden"
